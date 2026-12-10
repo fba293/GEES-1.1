@@ -36,6 +36,7 @@ import { UniversityExplorerView } from './components/portal/UniversityExplorerVi
 import { CourseExplorerView } from './components/portal/CourseExplorerView.tsx';
 import { StudentPortalView } from './components/portal/StudentPortalView.tsx';
 import { CrmView } from './components/portal/CrmView.tsx';
+import { UniversityPartnershipDashboard } from './components/portal/UniversityPartnershipDashboard.tsx';
 import { AgentPortalView } from './components/portal/AgentPortalView.tsx';
 import { ContactUsView } from './components/contact/ContactUsView.tsx';
 import { BlogHubView } from './components/blog/BlogHubView.tsx';
@@ -683,6 +684,22 @@ function AppContent() {
               </button>
             </div>
             <StudentPortalView />
+          </div>
+        )}
+
+        {/* VIEW: CEO UNIVERSITY PARTNERSHIP DASHBOARD */}
+        {currentView === 'partnerships' && (
+          <div className="py-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-4">
+              <button
+                onClick={() => handleNavigate('home')}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-sm">arrow_back</span>
+                <span>Back to Home</span>
+              </button>
+            </div>
+            <UniversityPartnershipDashboard />
           </div>
         )}
 
