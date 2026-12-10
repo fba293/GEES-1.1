@@ -88,13 +88,13 @@ export const UniversityManagementView:React.FC=()=>{
   if(!supabase||!canManage)return;
   setBusy(true);setError(null);setNotice(null);
   try{
-   let table:'gees_universities'|'gees_university_contacts'|'gees_university_outreach'|'gees_university_meetings'|'gees_university_agreements'|'gees_partnership_tasks'='gees_universities';let payload:Record<string,unknown>={...form,updated_at:new Date().toISOString(),updated_by:access?.userId};
-   if(formType==='university'){payload={...payload,is_gees_partner:form.is_gees_partner==='true',country_code:form.country_code.toUpperCase()||null};}
-   if(formType==='contact'){table='gees_university_contacts';payload={...payload,university_id:selectedId,is_primary:form.is_primary==='true',created_by:access?.userId,updated_by:access?.userId};}
-   if(formType==='outreach'){table='gees_university_outreach';payload={...payload,university_id:selectedId,outreach_number:Number(form.outreach_number),sent_at:new Date(form.sent_at).toISOString(),next_follow_up_at:form.next_follow_up_at?new Date(form.next_follow_up_at).toISOString():null,contact_id:form.contact_id||null,recorded_by:access?.userId};}
-   if(formType==='meeting'){table='gees_university_meetings';payload={...payload,university_id:selectedId,scheduled_at:new Date(form.scheduled_at).toISOString(),contact_id:form.contact_id||null,recorded_by:access?.userId};}
-   if(formType==='agreement'){table='gees_university_agreements';payload={...payload,university_id:selectedId,created_by:access?.userId,updated_by:access?.userId};}
-   if(formType==='task'){table='gees_partnership_tasks';payload={...payload,university_id:selectedId,assigned_to:form.assigned_to||null,created_by:access?.userId};}
+   let table:'gees_universities'|'gees_university_contacts'|'gees_university_outreach'|'gees_university_meetings'|'gees_university_agreements'|'gees_partnership_tasks'='gees_universities';let payload:Record<string,unknown>={...form};
+   if(formType==='university'){payload={...payload,is_gees_partner:form.is_gees_partner==='true',country_code:form.country_code.toUpperCase()||null,updated_at:new Date().toISOString(),updated_by:access?.userId};}
+   if(formType==='contact'){table='gees_university_contacts';payload={...payload,university_id:selectedId,is_primary:form.is_primary==='true',created_by:access?.userId,updated_by:access?.userId,updated_at:new Date().toISOString()};}
+   if(formType==='outreach'){table='gees_university_outreach';payload={...payload,university_id:selectedId,outreach_number:Number(form.outreach_number),sent_at:new Date(form.sent_at).toISOString(),next_follow_up_at:form.next_follow_up_at?new Date(form.next_follow_up_at).toISOString():null,contact_id:form.contact_id||null,recorded_by:access?.userId};delete payload.updated_at;delete payload.updated_by;}
+   if(formType==='meeting'){table='gees_university_meetings';payload={...payload,university_id:selectedId,scheduled_at:new Date(form.scheduled_at).toISOString(),contact_id:form.contact_id||null,recorded_by:access?.userId};delete payload.updated_at;delete payload.updated_by;}
+   if(formType==='agreement'){table='gees_university_agreements';payload={...payload,university_id:selectedId,created_by:access?.userId,updated_by:access?.userId,updated_at:new Date().toISOString()};}
+   if(formType==='task'){table='gees_partnership_tasks';payload={...payload,university_id:selectedId,assigned_to:form.assigned_to||null,due_at:form.due_at?new Date(form.due_at).toISOString():null,created_by:access?.userId,updated_at:new Date().toISOString()};delete payload.updated_by;}
    for(const key of ['created_at','id'])delete payload[key];
    if(formType==='agreement'){for(const key of ['requested_at','received_at','signed_at','effective_from','effective_to'])payload[key]=form[key]||null;}
    if(formType==='university'){for(const key of ['display_name','country_name','website_url','source_note'])payload[key]=form[key]||null;}\n   const result=editingId?await supabase.from(table).update(payload).eq('id',editingId):await supabase.from(table).insert(payload).select('id').single();
