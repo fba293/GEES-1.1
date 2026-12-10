@@ -72,6 +72,7 @@ import { ComparisonProvider } from './context/ComparisonContext.tsx';
 import { ComparisonBottomBar } from './components/comparison/ComparisonBottomBar.tsx';
 import { ComparisonPortalView } from './components/comparison/ComparisonPortalView.tsx';
 import { AuthenticationView } from './components/auth/AuthenticationView.tsx';
+import { GeesAuthProvider } from './auth/GeesAuthProvider.tsx';
 
 function AppContent() {
   // Theme state from global ThemeContext
@@ -1088,6 +1089,7 @@ function AppContent() {
 
 export default function App() {
   return (
+    <GeesAuthProvider>
     <ThemeProvider>
       <CurrencyProvider>
         <WishlistProvider>
@@ -1097,5 +1099,6 @@ export default function App() {
         </WishlistProvider>
       </CurrencyProvider>
     </ThemeProvider>
+    </GeesAuthProvider>
   );
 }
