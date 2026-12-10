@@ -411,6 +411,15 @@ export const SITE_PAGE_REGISTRY: SitePageDefinition[] = [
     keywords: ['b2b', 'partner dashboard', 'commissions'],
   },
   {
+    id: 'university-management',
+    title: 'University-by-University Management',
+    path: '/partnerships/universities',
+    view: 'university-management',
+    pathMatchers: ['partnerships/universities', 'university-management'],
+    category: 'company-portals',
+    keywords: ['university profile', 'regional PIC', 'contacts', 'outreach attempts', 'follow-ups', 'meetings', 'agreements'],
+  },
+  {
     id: 'partnerships',
     title: 'University Partnership Dashboard',
     path: '/partnerships',
