@@ -88,7 +88,7 @@ export const UniversityManagementView:React.FC=()=>{
   if(!supabase||!canManage)return;
   setBusy(true);setError(null);setNotice(null);
   try{
-   let table='gees_universities';let payload:Record<string,unknown>={...form,updated_at:new Date().toISOString(),updated_by:access?.userId};
+   let table:'gees_universities'|'gees_university_contacts'|'gees_university_outreach'|'gees_university_meetings'|'gees_university_agreements'|'gees_partnership_tasks'='gees_universities';let payload:Record<string,unknown>={...form,updated_at:new Date().toISOString(),updated_by:access?.userId};
    if(formType==='university'){payload={...payload,is_gees_partner:form.is_gees_partner==='true',country_code:form.country_code.toUpperCase()||null};}
    if(formType==='contact'){table='gees_university_contacts';payload={...payload,university_id:selectedId,is_primary:form.is_primary==='true',created_by:access?.userId,updated_by:access?.userId};}
    if(formType==='outreach'){table='gees_university_outreach';payload={...payload,university_id:selectedId,outreach_number:Number(form.outreach_number),sent_at:new Date(form.sent_at).toISOString(),next_follow_up_at:form.next_follow_up_at?new Date(form.next_follow_up_at).toISOString():null,contact_id:form.contact_id||null,recorded_by:access?.userId};}
