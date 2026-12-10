@@ -411,6 +411,15 @@ export const SITE_PAGE_REGISTRY: SitePageDefinition[] = [
     keywords: ['b2b', 'partner dashboard', 'commissions'],
   },
   {
+    id: 'partnerships',
+    title: 'University Partnership Dashboard',
+    path: '/partnerships',
+    view: 'partnerships',
+    pathMatchers: ['partnerships'],
+    category: 'company-portals',
+    keywords: ['university outreach', 'partnerships', 'CEO dashboard', 'follow-ups'],
+  },
+  {
     id: 'crm',
     title: 'Counselor CRM Workspace',
     path: '/crm',
