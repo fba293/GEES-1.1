@@ -96,10 +96,10 @@ export const UniversityManagementView:React.FC=()=>{
    if(formType==='agreement'){table='gees_university_agreements';payload={...payload,university_id:selectedId,created_by:access?.userId,updated_by:access?.userId};}
    if(formType==='task'){table='gees_partnership_tasks';payload={...payload,university_id:selectedId,assigned_to:form.assigned_to||null,created_by:access?.userId};}
    for(const key of ['created_at','id'])delete payload[key];
-   const result=editingId?await supabase.from(table).update(payload).eq('id',editingId):await supabase.from(table).insert(payload);
+   if(formType==='agreement'){for(const key of ['requested_at','received_at','signed_at','effective_from','effective_to'])payload[key]=form[key]||null;}\n   if(formType==='university'){for(const key of ['display_name','country_name','website_url','source_note'])payload[key]=form[key]||null;}\n   const result=editingId?await supabase.from(table).update(payload).eq('id',editingId):await supabase.from(table).insert(payload).select('id').single();
    if(result.error)throw result.error;
    setShowForm(false);setNotice(editingId?'Record updated successfully.':'Record added successfully.');
-   if(formType==='university'){await loadUniversities();if(!editingId&&result.data&&Array.isArray(result.data)&&result.data[0]?.id)setSelectedId(result.data[0].id);}
+   if(formType==='university'){await loadUniversities();if(!editingId&&result.data?.id)setSelectedId(result.data.id);}
    else await loadDetails(selectedId);
   }catch(e){setError(e instanceof Error?e.message:'Unable to save this record.');}
   finally{setBusy(false);}
