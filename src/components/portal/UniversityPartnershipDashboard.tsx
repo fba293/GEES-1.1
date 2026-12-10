@@ -31,7 +31,7 @@ export const UniversityPartnershipDashboard:React.FC=()=>{
    const now=new Date().toISOString();
    const [universities,contacted,due,meetings,agreements,partners,taskRows]=await Promise.all([
     supabase.from('gees_universities').select('id',{count:'exact',head:true}),
-    supabase.from('gees_university_outreach').select('university_id',{count:'exact',head:true}),
+    supabase.from('gees_university_outreach').select('university_id'),
     supabase.from('gees_university_outreach').select('id',{count:'exact',head:true}).not('next_follow_up_at','is',null).lte('next_follow_up_at',now),
     supabase.from('gees_university_meetings').select('id',{count:'exact',head:true}),
     supabase.from('gees_university_agreements').select('id',{count:'exact',head:true}).eq('status','signed'),
